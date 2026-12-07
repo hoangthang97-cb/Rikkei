@@ -13,11 +13,11 @@ venv/
 .mypy_cache/
 .ipynb_checkpoints/
 
-# Logs (giữ .gitkeep để giữ thư mục)
+# Logs
 logs/*
 !logs/.gitkeep
 
-# Dữ liệu thô / dữ liệu bị reject (giữ .gitkeep)
+# Dữ liệu thô / dữ liệu bị reject
 data/raw/*
 !data/raw/.gitkeep
 data/reject/*
@@ -32,3 +32,4 @@ pgdata/
 .idea/
 .vscode/
 .DS_Store
+Claude
