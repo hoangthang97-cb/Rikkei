@@ -1,0 +1,34 @@
+# Secrets / môi trường
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Logs (giữ .gitkeep để giữ thư mục)
+logs/*
+!logs/.gitkeep
+
+# Dữ liệu thô / dữ liệu bị reject (giữ .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/reject/*
+!data/reject/.gitkeep
+
+# PostgreSQL / Docker
+*.dump
+*.backup
+pgdata/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

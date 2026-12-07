@@ -21,7 +21,7 @@ Kết quả mong đợi: `PostgreSQL 16.x ...` và `ecommerce`.
 
 Hoặc qua terminal:
 ```bash
-docker exec -it de_postgres psql -U de_user -d ecommerce -f /dev/stdin < verify.sql
+docker exec -it de_postgres psql -U de_user -d ecommerce -f /dev/stdin < 01_create_oltp.sql
 ```
 
 ## 4. Dừng / xóa

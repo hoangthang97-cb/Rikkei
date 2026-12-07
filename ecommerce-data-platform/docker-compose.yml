@@ -1,3 +1,4 @@
+name: de-ecommerce
 services:
   postgres:
     image: postgres:16
@@ -11,7 +12,7 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U de_user -d ecommerce"]
       interval: 5s
