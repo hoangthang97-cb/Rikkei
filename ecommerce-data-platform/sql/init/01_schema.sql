@@ -70,6 +70,7 @@ CREATE TABLE orders (
     order_id      INT PRIMARY KEY,
     customer_id   VARCHAR(12) NOT NULL REFERENCES customers(customer_id),
     order_status  SMALLINT NOT NULL,
+    total_amount  numeric(10,2) not null ,
     order_date    DATE NOT NULL,
     required_date DATE NOT NULL,
     shipped_date  DATE,
@@ -77,7 +78,9 @@ CREATE TABLE orders (
     staff_id      INT NOT NULL REFERENCES staffs(staff_id),
     created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
-    CHECK (shipped_date IS NULL OR shipped_date >= order_date)
+    CHECK (shipped_date IS NULL OR shipped_date >= order_date),
+    CONSTRAINT check_order_date_not_future CHECK (order_date <= CURRENT_DATE),
+    check (total_amount>=0  )
 );
 
 CREATE TABLE order_items (
